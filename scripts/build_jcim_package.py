@@ -296,7 +296,7 @@ def build_manuscript():
     add_p(doc,
           f"A key question for static cryo-EM analysis is whether short-timescale thermal motion in physiological saline immediately closes the observed exposure contrast. "
           f"Across a single-replica 10 ns explicit-solvent MD run at 310 K and 0.15 M NaCl, individual monomer chains retained stable cross-β folds, with mean per-chain Cα RMSDs of {MD_RMSD['7Q4B']['per_chain_rmsd_mean_A']:.2f} ± {MD_RMSD['7Q4B']['per_chain_rmsd_std_A']:.2f} Å for plaque 7Q4B (intact 10-chain fibril {MD_RMSD['7Q4B']['fibril_rmsd_mean_A']:.2f} ± {MD_RMSD['7Q4B']['fibril_rmsd_std_A']:.2f} Å) and {MD_RMSD['8QN6']['per_chain_rmsd_mean_A']:.2f} ± {MD_RMSD['8QN6']['per_chain_rmsd_std_A']:.2f} Å for vascular 8QN6 (Figure 2A). "
-          f"By contrast, the intact 12-chain 8QN6 fibril showed a higher global Cα RMSD ({MD_RMSD['8QN6']['fibril_rmsd_mean_A']:.2f} ± {MD_RMSD['8QN6']['fibril_rmsd_std_A']:.2f} Å), reflecting rigid-body inter-protofilament hinge and twist breathing between the paired C-shaped protofilaments rather than intrachain unfolding. "
+          f"By contrast, the intact 12-chain 8QN6 fibril showed a higher global Cα RMSD ({MD_RMSD['8QN6']['fibril_rmsd_mean_A']:.2f} ± {MD_RMSD['8QN6']['fibril_rmsd_std_A']:.2f} Å), reflecting rigid-body inter-protofilament hinge and twist breathing between the paired C-shaped protofilaments rather than intrachain unfolding; importantly, the vascular M35–G38 exposure excess is intrinsic to the single-protofilament fold (present at t = 0 prior to hinge breathing and preserved across interior chains through the final nanoseconds). "
           f"Consistent with expected terminal-flank mobility versus a packed core, plaque 7Q4B stayed tightly packed across M35–G38 (RMSF 0.47–0.56 Å), whereas the vascular 8QN6 C-terminal flank exhibited higher thermal fluctuations (RMSF 2.73–4.43 Å; Figure 2B; full residue table in Supporting Information Table S2).")
     add_p(doc,
           "Time-resolved interior-chain SASA at the 5.0 Å binder probe was consistent with the static selectivity profile (Figure 2C–D; Table 2). "
@@ -308,8 +308,8 @@ def build_manuscript():
 
     add_h2(doc, "3.3 Benchmarking Clinical Antibodies, Literature Peptides, and Counter-Selected Leads")
     add_p(doc,
-          f"Evaluating clinical antibody windows at IgG Fab scale (8.0 Å) explains the therapeutic paradox observed across Phase 3 trials (Table 3). "
-          f"The N-terminal lecanemab/aducanumab/bapineuzumab window (D1–K16) is actually more accessible on vascular CAA fibrils than on parenchymal plaques (36.98 vs 49.08 Å², plaque/vessel ratio 0.75), directly consistent with clinical ARIA-E rates of 12.6%–35.2% {C.fmt(['vanDyck2023', 'BuddHaeberlein2022', 'Salloway2014'])}. "
+          f"Evaluating clinical antibody windows at an 8.0 Å steric-occlusion probe is compatible with the therapeutic paradox observed across Phase 3 trials (Table 3). "
+          f"The N-terminal lecanemab/aducanumab/bapineuzumab window (D1–K16) is more accessible on vascular CAA fibrils than on parenchymal plaques (36.98 vs 49.08 Å², plaque/vessel ratio 0.75), directionally consistent with clinical ARIA-E rates of 12.6%–35.2% {C.fmt(['vanDyck2023', 'BuddHaeberlein2022', 'Salloway2014'])}. "
           f"Mid-domain solanezumab/crenezumab epitopes (K16–V24) are buried in both assemblies, explaining low ARIA-E (<1%) alongside lack of fibril clearance {C.fmt(['Honig2018', 'Ostrowitzki2022'])}. "
           f"Similarly, classic literature peptides LPFFD (GRAVY +0.86) and KLVFFAEDV (GRAVY +0.97) occupy hydrophobic sequence space that risks non-selective interaction with the exposed vascular M35–G38 flank (Figure 3B).")
     add_p(doc,
@@ -335,16 +335,17 @@ def build_manuscript():
 
     add_h2(doc, "3.5 Orthogonal Charge/GRAVY Dose–Response and Atomic Contact Maps Resolve the Mechanism")
     add_p(doc,
-          "To separate electrostatic charge from polarity desolvation and resolve which fibril residues the peptides actually engage near M35–G38, we ran an orthogonal 120-trajectory isosteric dose–response campaign (6 model 9-mers × 2 fibrils × n = 10 replicates) recording per-residue heavy-atom contact occupancy (<4.5 Å) across the final 240 ps of every trajectory (Figure 5; Table 5). "
-          "First, titrating net charge from 0 to −3 via isosteric N→D and Q→E substitutions at strictly identical hydropathy (GRAVY = −2.14; Figure 5A) revealed a sharp non-monotonic thermodynamic optimum at net charge −2: neutral NQYAPQNTQ (charge 0: ΔΔG = −3.09 kcal/mol, p = 0.336) and mono-anionic DQYAPQNTQ (charge −1: −5.07 kcal/mol, p = 0.116) did not reach significance, di-anionic DQYAPQETQ peaked at −8.93 kcal/mol (95% CI −15.95 to −1.92; Welch p = 0.0158, MWU p = 0.0257), and tri-anionic DQYAPQETD weakened to −5.20 kcal/mol (p = 0.0488) as desolvation penalized binding to both fibrils (−30.41 to −23.02 kcal/mol on 7Q4B).")
+          "To separate electrostatic charge from polarity desolvation and resolve which fibril residues the peptides actually engage near M35–G38, we ran an orthogonal 120-trajectory isosteric dose–response campaign (6 model 9-mers × 2 fibrils × n = 10 replicates) recording per-residue heavy-atom contact occupancy (defined as ≥1 heavy-atom pair within 4.5 Å) across the final 240 ps of every trajectory (Figure 5; Table 5; full 6-peptide contact matrix in Supporting Information Table S6). "
+          "First, titrating net charge from 0 to −3 via isosteric N→D and Q→E substitutions at strictly identical hydropathy (GRAVY = −2.14; Figure 5A) revealed a non-monotonic trend with an optimum in the vicinity of net charge −2: neutral NQYAPQNTQ (charge 0: ΔΔG = −3.09 kcal/mol, p = 0.336) and mono-anionic DQYAPQNTQ (charge −1: −5.07 kcal/mol, p = 0.116) did not reach significance, di-anionic DQYAPQETQ reached −8.93 kcal/mol (95% CI −15.95 to −1.92; Welch p = 0.0158, MWU p = 0.0257), and tri-anionic DQYAPQETD yielded −5.20 kcal/mol (p = 0.0488), with overlapping 95% confidence intervals across adjacent charge states (−1, −2, −3).")
     add_p(doc,
-          "Second, varying hydropathy at fixed net charge −2 (Figure 5B) produced a parallel non-monotonic optimum at intermediate hydrophilicity (GRAVY −2.14): less polar DLYAPQETG (GRAVY −0.99: −5.43 kcal/mol, p = 0.126) lost plaque affinity (−22.87 kcal/mol), whereas hyper-polar DQNQPQETN (GRAVY −2.98, lacking aromatic Y3) collapsed selectivity completely (+1.42 kcal/mol, p = 0.749) by forming promiscuous polar contacts on vascular 8QN6 (−25.98 kcal/mol). "
-          "Third, per-residue atomic contact maps across all 120 trajectories resolved the apparent buried-site paradox cleanly (Figure 5C; Table 5). "
-          "On plaque 7Q4B, every model peptide consistently engaged the exterior LEU34 (100%)–VAL36 (100%)–MET35 (82–98%)–LEU17 (90–95%)–PHE19/ILE32 lateral cleft; on vascular 8QN6, because the C-shaped CAA fold wraps the N-terminal E3–D7 arm directly adjacent to the C-terminal flank, every peptide made 97–100% contact with ARG5 and GLU3 plus 50–90% contact with ASP7 and PHE4. "
-          "Optimal vessel-sparing selectivity therefore arises specifically inside a 2D physicochemical window (net charge −2, GRAVY ≈ −2.0 with retained aromatic packing) that balances cleft affinity on plaque 7Q4B against electrostatic/desolvation penalties from the folded vascular E3–D7 arm on 8QN6.")
+          "Second, varying hydropathy at fixed net charge −2 (Figure 5B) showed a similar non-monotonic pattern peaking near intermediate hydrophilicity (GRAVY −2.14, the only point reaching p < 0.05, with overlapping CIs against GRAVY −0.99): less polar DLYAPQETG (GRAVY −0.99: −5.43 kcal/mol, p = 0.126) lost plaque affinity (−22.87 kcal/mol), whereas hyper-polar DQNQPQETN (GRAVY −2.98, lacking aromatic Y3) collapsed selectivity completely (+1.42 kcal/mol, p = 0.749) by forming promiscuous polar contacts on vascular 8QN6 (−25.98 kcal/mol). "
+          "Third, per-residue atomic contact maps across all 120 trajectories resolved the apparent buried-site paradox cleanly (Figure 5C; Supporting Information Table S6). "
+          "On plaque 7Q4B, all six model peptides consistently engaged the exterior LEU34 (100%)–VAL36 (100%)–LEU17 (90–95%)–PHE19/ILE32 lateral cleft, with high M35 heavy-atom contact (82–98%) reflecting proximity to the partially exposed M35 sidechain/backbone edge along that cleft despite low total M35 SASA (12.9 Å²). "
+          "On vascular 8QN6, because the C-shaped CAA fold wraps the N-terminal E3–D7 arm directly adjacent to the C-terminal flank, all six peptides made 97–100% contact with ARG5 and GLU3 plus 50–90% contact with ASP7 and PHE4. "
+          "Vessel-sparing selectivity therefore operates within a broad 2D physicochemical window centered near net charge −2 and GRAVY ≈ −2.0 (with retained aromatic packing) that balances lateral-cleft affinity on plaque 7Q4B against electrostatic/desolvation penalties from the folded vascular E3–D7 arm on 8QN6.")
 
     add_fig(doc, FIG_DIR / "Figure_5_DoseResponse_ContactMap.png",
-            "Figure 5. Orthogonal 120-trajectory isosteric charge/GRAVY dose–response and atomic contact map (n = 10 replicates/cell; Welch 95% CIs and p-values annotated). (A) Isosteric N→D / Q→E charge titration at identical GRAVY (−2.14) identifying a thermodynamic peak at charge −2 (DQYAPQETQ: ΔΔG = −8.93 kcal/mol, p = 0.016). (B) Hydropathy sweep at fixed charge −2 confirming an intermediate GRAVY optimum (−2.14) that collapses at hyper-polar GRAVY −2.98 (+1.42, p = 0.75). (C) Heavy-atom contact occupancy (<4.5 Å) for optimum DQYAPQETQ resolving the plaque L34–V36–M35–L17 cleft versus the folded vascular R5–E3–F4–D7 arm on 8QN6.")
+            "Figure 5. Orthogonal 120-trajectory isosteric charge/GRAVY dose–response and atomic contact map (n = 10 replicates/cell; Welch 95% CIs and p-values annotated). (A) Isosteric N→D / Q→E charge titration at identical GRAVY (−2.14) showing an optimum in the vicinity of charge −2 (DQYAPQETQ: ΔΔG = −8.93 kcal/mol, p = 0.016; adjacent charge CIs overlap). (B) Hydropathy sweep at fixed charge −2 showing peak selectivity at GRAVY −2.14 and collapse at hyper-polar GRAVY −2.98 (+1.42, p = 0.75). (C) Heavy-atom contact occupancy (≥1 heavy-atom pair within 4.5 Å, capturing partially exposed edge atoms such as M35 along the L34–V36 cleft) for DQYAPQETQ on plaque 7Q4B versus the folded vascular R5–E3–F4–D7 arm on 8QN6 (all 6 peptides in Table S6).")
 
     add_h2(doc, "3.6 Methodological Limitations and Experimental Translation Path")
     add_p(doc,
@@ -436,7 +437,7 @@ def build_manuscript():
     # --- MANDATORY ACS JCIM SECTIONS ---
     add_h1(doc, "ASSOCIATED CONTENT")
     add_p(doc,
-          "Supporting Information. Detailed OpenMM simulation protocols, complete 10-peptide counter-selection library with 1,000-peptide random null percentiles (Table S1), full per-residue 10 ns explicit-solvent MD dynamic SASA and RMSF profile across G9–G38 (Table S2), complete nine-structure electrostatic and salt-bridge audit (Table S3), and OpenMM force-field and MM-GBSA runtime parameters (Table S4) are provided in Supporting_Information_JCIM.docx.",
+          "Supporting Information. Detailed OpenMM simulation protocols, complete 10-peptide counter-selection library with design-space percentiles (Table S1), full per-residue 10 ns explicit-solvent MD dynamic SASA and RMSF profile across G9–G38 (Table S2), nine-structure cryo-EM structural metadata (Table S3), OpenMM force-field and MM-GBSA runtime parameters (Table S4), archived 30-trajectory pilot screen (Table S5), and the complete 6-peptide per-residue contact occupancy matrix across all 120 dose–response trajectories (Table S6) are provided in Supporting_Information_JCIM.docx.",
           size=10.0)
 
     add_h1(doc, "DATA AND SOFTWARE AVAILABILITY")
@@ -462,7 +463,7 @@ def build_manuscript():
     assert "**" not in full_txt, "Stray '**' found!"
     for banned in ["crucial", "notably", "delve", "pivotal", "underscore", "tapestry", "furthermore", "moreover"]:
         assert banned not in full_txt.lower(), f"Banned AI cliché found: {banned}"
-    for item in ["Figure 1", "Figure 2", "Figure 3", "Figure 4", "Figure 5", "Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table S1", "Table S2", "Table S3"]:
+    for item in ["Figure 1", "Figure 2", "Figure 3", "Figure 4", "Figure 5", "Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table S1", "Table S2", "Table S3", "Table S6"]:
         assert item in full_txt, f"Missing callout: {item}"
     w_count = sum(len(p.text.split()) for p in doc.paragraphs)
     print(f"SUCCESS: Built {out_ms.name} | {w_count:,} words | {len(C.ordered)} verified ACS refs | ALL strict QA checks PASSED!")
@@ -554,6 +555,14 @@ def build_supporting_info_and_github():
         s5_rows.append([pep, r7["Sequence"], f"{r7['dG_mean_kcal']:.2f} ± {r7['dG_std_kcal']:.2f}", f"{r8['dG_mean_kcal']:.2f} ± {r8['dG_std_kcal']:.2f}", f"{ddg:+.2f} ({ci_lo:+.1f} to {ci_hi:+.1f})", f"{p_w:.3f}"])
     add_tbl(doc, "Table S5. Preliminary single-site pilot MM-GBSA screen (n = 3/cell) motivating the 160-trajectory 2×2 cross-docked campaign.",
             ["Peptide", "Sequence", "7Q4B (H13–E22)", "8QN6 (M35–G38)", "ΔΔG (95% CI)", "Welch p"], s5_rows, font_sz=7.9)
+
+    add_h1(doc, "Table S6. Complete 6-Peptide Per-Residue Heavy-Atom Contact Occupancy Matrix (120 Dose–Response Trajectories)")
+    s6_rows = []
+    for _, r in DR_120.iterrows():
+        s6_rows.append([f"{r['Peptide']} ({r['Sequence']})", f"{int(r['Charge']):+d} / {r['GRAVY']:.2f}", r["Top7Q4B"], r["Top8QN6"]])
+    add_tbl(doc, "Table S6. Top fibril residues in heavy-atom contact (≥1 heavy-atom pair within 4.5 Å, averaged over the final 240 ps × n = 10 replicates = 240 frames per cell) across all six dose–response model peptides.",
+            ["Model Peptide", "Charge / GRAVY", "Plaque 7Q4B Top Contacts (<4.5 Å)", "Vessel 8QN6 Top Contacts (<4.5 Å)"],
+            s6_rows, font_sz=7.5)
 
     out_si = OUT_DIR / "03_Supporting_Information_JCIM.docx"
     doc.save(str(out_si))
