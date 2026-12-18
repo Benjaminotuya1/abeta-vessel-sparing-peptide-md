@@ -166,8 +166,8 @@ def main():
     ax2.barh(y - 0.18, w8["Plaque_mean_A2"], 0.34, color="#2166ac", label="Parenchymal Aβ42 (Plaque)")
     ax2.barh(y + 0.18, w8["Vessel_mean_A2"], 0.34, color="#b2182b", label="Vascular Aβ40 (CAA)")
     ax2.set_yticks(y); ax2.set_yticklabels(w8["Window"], fontsize=8.3)
-    ax2.set_xlabel("Mean Accessible Area at 8.0 Å IgG Fab Probe (Å²)", fontweight="bold")
-    ax2.set_title("B. Clinical Epitopes vs. Negative-Selection Rule (8.0 Å Fab)", fontweight="bold")
+    ax2.set_xlabel("Mean Accessible Area at 8.0 Å Steric Probe (Å²)", fontweight="bold")
+    ax2.set_title("B. Epitope Windows at 8.0 Å Occlusion Probe", fontweight="bold")
     ax2.legend(frameon=False, fontsize=8.5)
     ax2.spines["top"].set_visible(False); ax2.spines["right"].set_visible(False)
 

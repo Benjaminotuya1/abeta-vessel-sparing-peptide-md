@@ -127,7 +127,7 @@ for pid, col, ls, yoff in [("VSP-03", "#1b7837", "-", 95), ("VSP-04", "#2166ac",
     ax1.axvline(val, color=col, lw=2.2, ls=ls, label=f"{pid} ({pct:.1f}th pct)")
 ax1.set_xlabel("Counter-Selection Developability Score", fontweight="bold")
 ax1.set_ylabel("Count (Random Null Library)", fontweight="bold")
-ax1.set_title("A. Empirical Null-Distribution Benchmark (N = 1,000)", fontweight="bold", fontsize=10)
+ax1.set_title("A. Descriptive Design-Space Screen (N = 1,000)", fontweight="bold", fontsize=10)
 ax1.legend(frameon=False, fontsize=8.0, loc="upper left")
 ax1.spines["top"].set_visible(False); ax1.spines["right"].set_visible(False)
 

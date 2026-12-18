@@ -2,7 +2,7 @@
 
 Reproducible computational workflow, datasets, and figures accompanying:
 
-> **Dynamic Epitope Accessibility and 2×2 Cross-Docked MM-GBSA Validation of Composition-Driven Vessel-Sparing Anti-Amyloid-β Peptides**  
+> **Dynamic Epitope Accessibility and 2×2 Cross-Docked MM-GBSA Screening of Composition-Driven Vessel-Sparing Anti-Amyloid-β Model Peptides**  
 > Benjamin Goodluck Otuya — Department of Human Physiology, Ahmadu Bello University, Zaria, Nigeria
 
 ## Key Verified Findings
