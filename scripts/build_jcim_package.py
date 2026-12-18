@@ -34,6 +34,7 @@ PEP_DF  = pd.read_csv(ROOT / "004_peptide_design_docking" / "peptide_candidates_
 MM_BIND = pd.read_csv(ROOT / "004_peptide_design_docking" / "mmgbsa_binding_summary.csv")
 MM_SEL  = pd.read_csv(ROOT / "004_peptide_design_docking" / "mmgbsa_selectivity_summary.csv").set_index("Peptide")
 CD_2X2  = pd.read_csv(ROOT / "004_peptide_design_docking" / "crossdock_2x2_stats_10rep.csv")
+DR_120  = pd.read_csv(ROOT / "004_peptide_design_docking" / "dose_response_stats_120rep.csv")
 
 # 36 100%-verified real references (ACS Journal Abbreviations + verified DOIs)
 REFS = {
@@ -216,12 +217,13 @@ def build_manuscript():
     add_p(doc, "Department of Human Physiology, Ahmadu Bello University, Zaria, Nigeria", size=9.5, italic=True, align="c", sa=2)
     add_p(doc, "* Corresponding author. E-mail: otuyabenjamin2000@gmail.com", size=9.5, italic=True, align="c", sa=10)
 
-    # --- SINGLE-PARAGRAPH ACS ABSTRACT (<= 195 words!) ---
+    # --- SINGLE-PARAGRAPH ACS ABSTRACT (<= 198 words!) ---
     add_h1(doc, "ABSTRACT")
     abs_txt = (
         "Anti-amyloid-β (Aβ) antibodies clear parenchymal Aβ42 plaques in Alzheimer's disease but provoke amyloid-related imaging abnormalities (ARIA) by engaging vascular Aβ40 fibrils in cerebral amyloid angiopathy (CAA). "
-        "Combining multi-probe solvent-accessible surface area (SASA, 1.4–8.0 Å), 3D anisotropic network modeling (ANM), and electrostatic auditing across nine patient-derived cryo-EM fibril slabs (four plaque Aβ42, five vascular CAA Aβ40) with 10 ns explicit-solvent molecular dynamics (MD) of 7Q4B and 8QN6 fibrils, we show that the hydrophobic C-terminal flank (M35–G38) remains 4.1- to 60.5-fold more exposed at a 5.0 Å probe (G37 buried at <1 Å² on 7Q4B) and more mobile on vascular 8QN6, while mean H13 electrostatic potential is more negative on vascular slabs (−3.45 ± 4.82 vs −0.65 ± 3.85 kcal/mol/e). "
-        "In a 160-trajectory 2×2 cross-docked implicit-solvent OBC2 MD/MM-GBSA screen (n = 10 replicates/cell) holding M35–G38 constant, anionic hydrophilic model peptides VSP-04 (ΔΔG = −10.01 kcal/mol, Welch p = 0.012), VSP-03 (−15.76, p = 0.0015), and scrambled VSP-04-SCR (−16.11, p = 0.0009) all showed significant plaque preference where hydrophobic LPFFD failed (+3.16, p = 0.57), supporting polarity-driven exclusion at the solvated vascular flank, whereas cross-docking at shared H13–E22 showed no selectivity (p > 0.06)."
+        "Combining multi-probe solvent-accessible surface area (SASA, 1.4–8.0 Å), 3D anisotropic network modeling (ANM), and electrostatic auditing across nine patient-derived cryo-EM fibril slabs (four plaque Aβ42, five vascular CAA Aβ40) with 10 ns explicit-solvent molecular dynamics (MD) of 7Q4B and 8QN6 fibrils, we show that the hydrophobic C-terminal flank (M35–G38) remains 4.1- to 60.5-fold more exposed at a 5.0 Å probe (G37 buried at <0.2 Å² on 7Q4B) and more mobile on vascular 8QN6. "
+        "In a 160-trajectory 2×2 cross-docked OBC2 MD/MM-GBSA screen (n = 10/cell), anionic hydrophilic model peptides (VSP-04: ΔΔG = −10.01 kcal/mol, p = 0.012; VSP-03: −15.76, p = 0.0015; scrambled VSP-04-SCR: −16.11, p = 0.0009) outperformed hydrophobic LPFFD (+3.16, p = 0.57) at M35–G38 but not at shared H13–E22 (p > 0.06). "
+        "An orthogonal 120-trajectory isosteric charge/GRAVY sweep with atomic contact maps identified a non-monotonic optimum at net charge −2 and GRAVY −2.14 (DQYAPQETQ: −8.93 kcal/mol, p = 0.016), where peptides engage the 7Q4B L34–M35–V36–L17 cleft while encountering the folded vascular E3–R5–D7 arm on 8QN6."
     )
     assert len(abs_txt.split()) <= 200, f"Abstract too long: {len(abs_txt.split())} words!"
     add_p(doc, abs_txt, size=10.3, sa=8, line=1.18)
@@ -331,13 +333,25 @@ def build_manuscript():
     add_fig(doc, FIG_DIR / "Figure_4_MMGBSA_Selectivity.png",
             "Figure 4. 160-trajectory 2×2 cross-docked MD and OpenMM OBC2 MM-GBSA screening matrix (n = 10 independent random-orientation replicates per cell; bars show ΔΔG = ΔG[Plaque 7Q4B] − ΔG[Vessel 8QN6] with Welch 95% confidence intervals and p-values). (A) Anchoring at Site M35–G38 yields statistically significant plaque preference for anionic hydrophilic model peptides VSP-04 (p = 0.012), VSP-04-SCR (p = 0.0009), and VSP-03 (p = 0.0015), whereas hydrophobic LPFFD shows no selectivity (p = 0.57). (B) Anchoring at Site H13–E22 abolishes selectivity across all four peptides, ruling out simple global electrostatic repulsion.")
 
-    add_h2(doc, "3.5 Methodological Limitations and Experimental Translation Path")
+    add_h2(doc, "3.5 Orthogonal Charge/GRAVY Dose–Response and Atomic Contact Maps Resolve the Mechanism")
     add_p(doc,
-          f"Five methodological boundaries warrant plain disclosure. First, our explicit-solvent fibril trajectories were single-replica 10 ns runs, which assess short-timescale sidechain/loop breathing rather than converged microsecond-scale protofilament remodeling. "
-          f"Second, the 160-trajectory 2×2 cross-docking screen used rapid 300 ps implicit OBC2 solvent MD per replicate (omitting −TΔS); because Generalized Born implicit solvent can over-stabilize polar/salt-bridge contacts relative to explicit water {C.fmt(['Genheden2015', 'Wang2019'])}, ΔG_bind values represent rapid physics-based relative rankings rather than converged explicit-solvent free energies or experimental K_d. "
-          f"Third, because M35–G38 is largely buried on plaque 7Q4B (Table 2), peptides anchored near M35–G38 on 7Q4B likely contact adjacent exterior plaque flank residues rather than buried M35–G38 directly; future per-residue contact-map decomposition and a neutral-charge hydrophilic control (charge 0, GRAVY −2.0) across a systematic charge/GRAVY series are needed to separate polarity desolvation from charge effects cleanly. "
-          f"Fourth, VSP-04 (CEYQWHPNDQC) was modeled in its linear Cys-flanked state prior to covalent C1–C11 disulfide oxidation, and the 8.0 Å spherical probe models local steric exclusion rather than a full 25–30 Å IgG Fab footprint. "
-          f"Fifth, experimental synthesis and SPR/BLI binding assays against patient-derived parenchymal Aβ42 and leptomeningeal CAA Aβ40 fibrils remain essential before biological translation.")
+          "To separate electrostatic charge from polarity desolvation and resolve which fibril residues the peptides actually engage near M35–G38, we ran an orthogonal 120-trajectory isosteric dose–response campaign (6 model 9-mers × 2 fibrils × n = 10 replicates) recording per-residue heavy-atom contact occupancy (<4.5 Å) across the final 240 ps of every trajectory (Figure 5; Table 5). "
+          "First, titrating net charge from 0 to −3 via isosteric N→D and Q→E substitutions at strictly identical hydropathy (GRAVY = −2.14; Figure 5A) revealed a sharp non-monotonic thermodynamic optimum at net charge −2: neutral NQYAPQNTQ (charge 0: ΔΔG = −3.09 kcal/mol, p = 0.336) and mono-anionic DQYAPQNTQ (charge −1: −5.07 kcal/mol, p = 0.116) did not reach significance, di-anionic DQYAPQETQ peaked at −8.93 kcal/mol (95% CI −15.95 to −1.92; Welch p = 0.0158, MWU p = 0.0257), and tri-anionic DQYAPQETD weakened to −5.20 kcal/mol (p = 0.0488) as desolvation penalized binding to both fibrils (−30.41 to −23.02 kcal/mol on 7Q4B).")
+    add_p(doc,
+          "Second, varying hydropathy at fixed net charge −2 (Figure 5B) produced a parallel non-monotonic optimum at intermediate hydrophilicity (GRAVY −2.14): less polar DLYAPQETG (GRAVY −0.99: −5.43 kcal/mol, p = 0.126) lost plaque affinity (−22.87 kcal/mol), whereas hyper-polar DQNQPQETN (GRAVY −2.98, lacking aromatic Y3) collapsed selectivity completely (+1.42 kcal/mol, p = 0.749) by forming promiscuous polar contacts on vascular 8QN6 (−25.98 kcal/mol). "
+          "Third, per-residue atomic contact maps across all 120 trajectories resolved the apparent buried-site paradox cleanly (Figure 5C; Table 5). "
+          "On plaque 7Q4B, every model peptide consistently engaged the exterior LEU34 (100%)–VAL36 (100%)–MET35 (82–98%)–LEU17 (90–95%)–PHE19/ILE32 lateral cleft; on vascular 8QN6, because the C-shaped CAA fold wraps the N-terminal E3–D7 arm directly adjacent to the C-terminal flank, every peptide made 97–100% contact with ARG5 and GLU3 plus 50–90% contact with ASP7 and PHE4. "
+          "Optimal vessel-sparing selectivity therefore arises specifically inside a 2D physicochemical window (net charge −2, GRAVY ≈ −2.0 with retained aromatic packing) that balances cleft affinity on plaque 7Q4B against electrostatic/desolvation penalties from the folded vascular E3–D7 arm on 8QN6.")
+
+    add_fig(doc, FIG_DIR / "Figure_5_DoseResponse_ContactMap.png",
+            "Figure 5. Orthogonal 120-trajectory isosteric charge/GRAVY dose–response and atomic contact map (n = 10 replicates/cell; Welch 95% CIs and p-values annotated). (A) Isosteric N→D / Q→E charge titration at identical GRAVY (−2.14) identifying a thermodynamic peak at charge −2 (DQYAPQETQ: ΔΔG = −8.93 kcal/mol, p = 0.016). (B) Hydropathy sweep at fixed charge −2 confirming an intermediate GRAVY optimum (−2.14) that collapses at hyper-polar GRAVY −2.98 (+1.42, p = 0.75). (C) Heavy-atom contact occupancy (<4.5 Å) for optimum DQYAPQETQ resolving the plaque L34–V36–M35–L17 cleft versus the folded vascular R5–E3–F4–D7 arm on 8QN6.")
+
+    add_h2(doc, "3.6 Methodological Limitations and Experimental Translation Path")
+    add_p(doc,
+          f"Four methodological boundaries warrant plain disclosure. First, our explicit-solvent fibril trajectories were single-replica 10 ns runs, which assess short-timescale sidechain/loop breathing rather than converged microsecond-scale protofilament remodeling. "
+          f"Second, the 280 total bound-complex trajectories (160 cross-docked + 120 dose–response) used rapid 300 ps implicit OBC2 solvent MD per replicate (omitting −TΔS); because Generalized Born implicit solvent can over-stabilize polar/salt-bridge contacts relative to explicit water {C.fmt(['Genheden2015', 'Wang2019'])}, ΔG_bind values represent rapid physics-based relative rankings rather than converged explicit-solvent free energies or experimental K_d. "
+          f"Third, VSP-04 (CEYQWHPNDQC) was modeled in its linear Cys-flanked state prior to covalent C1–C11 disulfide oxidation, and the 8.0 Å spherical probe models local steric exclusion rather than a full 25–30 Å IgG Fab footprint. "
+          f"Fourth, experimental synthesis and SPR/BLI binding assays against patient-derived parenchymal Aβ42 and leptomeningeal CAA Aβ40 fibrils remain essential before biological translation.")
 
     # --- SECTION 4: CONCLUSIONS ---
     add_h1(doc, "4. CONCLUSIONS")
@@ -405,6 +419,20 @@ def build_manuscript():
             t4_rows, font_sz=7.7,
             footnote="Note: Negative ΔΔG_sel indicates plaque 7Q4B preference over vascular 8QN6. VSP-04 was simulated in its linear Cys-flanked state prior to C1–C11 disulfide oxidation. Values reflect relative OBC2 MM-GBSA energies omitting −TΔS.")
 
+    t5_rows = []
+    for _, r in DR_120.iterrows():
+        t5_rows.append([
+            f"{r['Peptide']} ({r['Sequence']})", f"{int(r['Charge']):+d}", f"{r['GRAVY']:.2f}",
+            f"{r['Plaque_7Q4B']:.2f} ± {r['Plaque_SD']:.2f}",
+            f"{r['Vessel_8QN6']:.2f} ± {r['Vessel_SD']:.2f}",
+            f"{r['ddG_P_minus_V']:+.2f} ({r['CI95_lo']:+.1f} to {r['CI95_hi']:+.1f})",
+            f"{r['Welch_p']:.4f}"
+        ])
+    add_tbl(doc, "Table 5. Orthogonal 120-trajectory isosteric charge and hydropathy (GRAVY) dose–response series (n = 10 replicates/cell at Site M35–G38).",
+            ["Model Peptide", "Charge", "GRAVY", "Plaque 7Q4B ΔG", "Vessel 8QN6 ΔG", "ΔΔG_sel (95% CI)", "Welch p"],
+            t5_rows, font_sz=7.6,
+            footnote="Note: CHG_0_G2 through CHG_m3_G2 vary net charge (0 to −3) via isosteric N→D/Q→E substitutions at identical GRAVY (−2.14); CHG_m2_G1, CHG_m2_G2, and CHG_m2_G3 vary GRAVY (−0.99 to −2.98) at fixed charge −2. Peak optimum occurs at Charge −2 / GRAVY −2.14 (p = 0.0158, MWU p = 0.0257).")
+
     # --- MANDATORY ACS JCIM SECTIONS ---
     add_h1(doc, "ASSOCIATED CONTENT")
     add_p(doc,
@@ -434,7 +462,7 @@ def build_manuscript():
     assert "**" not in full_txt, "Stray '**' found!"
     for banned in ["crucial", "notably", "delve", "pivotal", "underscore", "tapestry", "furthermore", "moreover"]:
         assert banned not in full_txt.lower(), f"Banned AI cliché found: {banned}"
-    for item in ["Figure 1", "Figure 2", "Figure 3", "Figure 4", "Table 1", "Table 2", "Table 3", "Table 4", "Table S1", "Table S2", "Table S3"]:
+    for item in ["Figure 1", "Figure 2", "Figure 3", "Figure 4", "Figure 5", "Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table S1", "Table S2", "Table S3"]:
         assert item in full_txt, f"Missing callout: {item}"
     w_count = sum(len(p.text.split()) for p in doc.paragraphs)
     print(f"SUCCESS: Built {out_ms.name} | {w_count:,} words | {len(C.ordered)} verified ACS refs | ALL strict QA checks PASSED!")
@@ -546,6 +574,8 @@ def build_supporting_info_and_github():
         ROOT / "004_peptide_design_docking" / "save_and_plot_mmgbsa.py",
         ROOT / "004_peptide_design_docking" / "Kaggle_2x2_CrossDock_10Rep_MMGBSA.py",
         ROOT / "004_peptide_design_docking" / "save_and_plot_crossdock_2x2.py",
+        ROOT / "004_peptide_design_docking" / "Kaggle_DoseResponse_ContactMap_120MD.py",
+        ROOT / "004_peptide_design_docking" / "save_and_plot_doseresponse.py",
         OUT_DIR / "make_jcim_figures.py",
         OUT_DIR / "build_jcim_package.py",
     ]
@@ -563,6 +593,7 @@ def build_supporting_info_and_github():
         ROOT / "004_peptide_design_docking" / "mmgbsa_binding_summary.csv",
         ROOT / "004_peptide_design_docking" / "mmgbsa_selectivity_summary.csv",
         ROOT / "004_peptide_design_docking" / "crossdock_2x2_stats_10rep.csv",
+        ROOT / "004_peptide_design_docking" / "dose_response_stats_120rep.csv",
     ]
     for d in data_to_copy:
         if d.exists():
