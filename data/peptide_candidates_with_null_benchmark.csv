@@ -1,0 +1,13 @@
+ID,Sequence,Format,Length,MW_Da,NetCharge_pH7.4,GRAVY,Boman_kcal_mol,Aromatic_Frac,Polar_Frac,Trypsin_Sites,CounterSelect_DevScore,Rationale,Null_Score,Null_Percentile,Empirical_p
+VSP-07,RWQDYPSNE,Linear,9,1194.2,-1.0,-2.57,4.87,0.22,0.67,1,1.528,Zwitterionic E11(salt-bridge) + H13(pi-stack) binder,1.392,99.8,0.003
+VSP-03,EYQWHPNDQ,Linear,9,1216.3,-1.9,-2.72,3.97,0.22,0.67,0,1.526,Anionic polar H13/K16 complementary binder,1.587,100.0,0.001
+VSP-05,DSWQNPYED,Linear,9,1153.1,-3.0,-2.46,4.18,0.22,0.67,0,1.446,High-solubility negatively charged H13 clamp,1.534,100.0,0.001
+VSP-09,HWDQSPYEN,Linear,9,1175.2,-1.9,-2.42,3.73,0.22,0.67,0,1.406,Histidine-tryptophan polar flank clamp,1.545,100.0,0.001
+VSP-01,DWQHYPDSW,Linear,9,1233.3,-1.9,-2.13,2.95,0.33,0.56,0,1.256,H13/Y10 aromatic-polar clamp + Pro beta-breaker,1.461,100.0,0.001
+VSP-08,CRWQDYPSNEC,Cyclic-SS,11,1398.5,-1.0,-1.65,3.75,0.18,0.55,1,1.21,Disulfide-cyclized VSP-07 (balanced charge),1.152,96.0,0.041
+VSP-04,CEYQWHPNDQC,Cyclic-SS,11,1420.6,-1.9,-1.77,3.01,0.18,0.55,0,1.209,Disulfide-cyclized VSP-03,1.415,99.8,0.003
+VSP-06,CDSWQNPYEDC,Cyclic-SS,11,1357.4,-3.0,-1.55,3.19,0.18,0.55,0,1.143,Disulfide-cyclized VSP-05,1.327,99.5,0.006
+VSP-10,CHWDQSPYENC,Cyclic-SS,11,1379.5,-1.9,-1.53,2.82,0.18,0.55,0,1.111,Disulfide-cyclized VSP-09,1.381,99.8,0.003
+VSP-02,CDWQHYPDSWC,Cyclic-SS,11,1437.6,-1.9,-1.29,2.18,0.27,0.45,0,0.988,Disulfide-cyclized VSP-01 (protease-stabilized),1.281,99.0,0.011
+VSP-11,KLVFFAEDV,Control-KLVFF,9,1067.2,-1.0,0.97,0.03,0.22,0.33,1,0.134,Classic polymer-blind hydrophobic core binder (negative control),0.503,33.0,0.6703
+VSP-12,LPFFD,Control-iAb5,5,637.7,-1.0,0.86,-0.43,0.4,0.2,0,-0.024,Classic Soto beta-sheet breaker peptide (literature benchmark),0.904,77.9,0.2218
